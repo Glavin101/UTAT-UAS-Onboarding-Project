@@ -1,0 +1,16 @@
+# Example parameter file:
+#   ros2 run uas_onboarding mission --ros-args --params-file \
+#     ~/uas_ws/install/uas_onboarding/share/uas_onboarding/config/mission.yaml
+uas_onboarding_mission:
+  ros__parameters:
+    mode: interactive            # or: demo
+    takeoff_height: 5.0          # m
+    acceptance_radius: 0.4       # m
+    square_side: 5.0             # m (runtime square)
+    shape_radius: 4.0            # m (star / circle)
+    max_global_distance: 300.0   # m, refuse global targets farther than this
+    # lat, lon, height-above-home triples (default: square next to PX4 SITL home)
+    global_waypoints: [47.397832, 8.545594, 6.0,
+                       47.397832, 8.545727, 6.0,
+                       47.397742, 8.545727, 6.0,
+                       47.397742, 8.545594, 6.0]
