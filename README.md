@@ -62,15 +62,19 @@ Key design points:
 
 ## Layout
 
+The repository root is the ROS 2 package (`package.xml`, `setup.py`, etc. live at
+the top level). The `uas_onboarding/` folder is the importable Python package.
+
 ```
-uas_onboarding/
-  uas_onboarding/mission_node.py   node: state machine, PX4 I/O, menu
-  uas_onboarding/patterns.py       square / star / circle waypoint generators
-  uas_onboarding/geo.py            lat/lon <-> local NED (PX4's map projection)
-  config/mission.yaml              example parameters
-  test/test_geo_patterns.py        unit tests (no ROS needed)
-  package.xml                      ROS 2 package manifest
-  setup.py / setup.cfg             ament_python build config
+uas_onboarding/                    the Python package
+  mission_node.py                  node: state machine, PX4 I/O, menu
+  patterns.py                      square / star / circle waypoint generators
+  geo.py                           lat/lon <-> local NED (PX4's map projection)
+config/mission.yaml                example parameters
+test/test_geo_patterns.py          unit tests (no ROS needed)
+package.xml                        ROS 2 package manifest
+setup.py / setup.cfg               ament_python build config
+resource/                          ament resource index marker
 ```
 
 ## Requirements
