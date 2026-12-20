@@ -368,7 +368,8 @@ class MissionNode(Node):
                 self._start_input_thread()
             return
 
-        action = self._next_action()
+        with self.actions_lock:
+            action = self.actions.popleft() if self.actions else None
         if action is not None:
             self._start_action(action)
 
@@ -426,10 +427,6 @@ class MissionNode(Node):
                 ('pattern', 'global', None),
                 ('land',),
             ])
-
-    def _next_action(self):
-        with self.actions_lock:
-            return self.actions.popleft() if self.actions else None
 
     def _push_action(self, action):
         with self.actions_lock:
