@@ -381,11 +381,11 @@ class MissionNode(Node):
         if self.landed and not self._is_armed():
             self.get_logger().info('Landed and disarmed. Mission complete.')
             self._finish()
-        elif self.phase_ticks % 50 == 0:
-            self.get_logger().info('Landing...')
-        if self.phase_ticks > 900:  # 90 s
+        elif self.phase_ticks > 900:  # 90 s
             self.get_logger().warn('Landing is taking unusually long; exiting anyway.')
             self._finish()
+        elif self.phase_ticks % 50 == 0:
+            self.get_logger().info('Landing...')
 
     def _finish(self):
         self._set_phase(Phase.DONE)
