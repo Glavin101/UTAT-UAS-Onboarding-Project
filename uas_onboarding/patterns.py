@@ -27,8 +27,7 @@ def square_from(start_n: float, start_e: float, down: float, side_m: float):
 
     Goes north, then east, then south, then back west to the start.
     """
-    s = side_m
-    corners = [(s, 0.0), (s, s), (0.0, s), (0.0, 0.0)]
+    corners = [(side_m, 0.0), (side_m, side_m), (0.0, side_m), (0.0, 0.0)]
     return [(start_n + dn, start_e + de, down) for dn, de in corners]
 
 
