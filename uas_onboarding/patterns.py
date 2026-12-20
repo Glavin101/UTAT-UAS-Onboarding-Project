@@ -32,14 +32,14 @@ def square_from(start_n: float, start_e: float, down: float, side_m: float):
 
 
 def star(center_n: float, center_e: float, down: float, radius_m: float, points: int = 5):
-    """A {points/2} star polygon (a pentagram for 5 points), drawn in one stroke.
+    """Star polygon drawn in one stroke (a pentagram for 5 points).
 
     Starts at the tip pointing north, visits every second vertex, closes the
     shape, then returns to the centre.
     """
     if points < 5 or points % 2 == 0:
         raise ValueError("star needs an odd number of points >= 5")
-    step = 2  # skip one vertex each time -> star instead of polygon
+    step = 2  # visit every second vertex to draw a star instead of a polygon
     wps = []
     for i in range(points + 1):  # +1 closes the shape
         k = (i * step) % points
