@@ -273,11 +273,6 @@ class MissionNode(Node):
         msg.timestamp = self._now_us()
         self.command_pub.publish(msg)
 
-    def _engage_offboard_and_arm(self):
-        # param1 = 1: custom mode enabled, param2 = 6: PX4 main mode OFFBOARD
-        self._send_command(VehicleCommand.VEHICLE_CMD_DO_SET_MODE, param1=1.0, param2=6.0)
-        self._send_command(VehicleCommand.VEHICLE_CMD_COMPONENT_ARM_DISARM, param1=1.0)
-
     # ================================================================
     # Main loop (10 Hz)
     # ================================================================
@@ -329,8 +324,10 @@ class MissionNode(Node):
             self._set_phase(Phase.TAKEOFF)
             return
 
-        if self.phase_ticks >= 10 and self.phase_ticks % 10 == 0:
-            self._engage_offboard_and_arm()
+        if self.phase_ticks % 10 == 0:
+            # param1 = 1 enables custom mode; param2 = 6 selects OFFBOARD.
+            self._send_command(VehicleCommand.VEHICLE_CMD_DO_SET_MODE, param1=1.0, param2=6.0)
+            self._send_command(VehicleCommand.VEHICLE_CMD_COMPONENT_ARM_DISARM, param1=1.0)
         if self.phase_ticks > 150:
             self.get_logger().error(
                 'Could not arm / enter offboard within 15 s. Check QGroundControl for the '
