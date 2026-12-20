@@ -1,18 +1,10 @@
 #!/usr/bin/env python3
-"""UTAT UAS onboarding project: autonomous offboard control of a PX4 multirotor.
-
-The node can
-  * take off,
-  * fly to a location in local (NED) coordinates,
-  * fly to a location in global (lat/lon/alt) coordinates,
-  * land,
-and on top of that flies a preprogrammed square, a square generated at
-runtime, a star and a circle.
+"""UTAT UAS onboarding project: PX4 offboard mission node.
 
 Two modes (ROS parameter `mode`):
-  interactive (default)  take off, hover, and wait for you to pick a pattern
-                         from the terminal menu or the ~/command topic (bonus)
-  demo                   take off, fly every pattern in turn, then land
+  interactive (default)  take off, hover, and wait for commands from the
+                         terminal menu or the /uas_onboarding/command topic
+  demo                   take off, fly the demo actions in order, then land
 
 Run:
   ros2 run uas_onboarding mission                      # interactive
@@ -56,7 +48,7 @@ MENU = """
   3 | star [radius]     five-point star around the current position
   4 | circle [radius]   circle around the current position
   5 | global            fly the global (lat/lon) waypoint list
-  d | demo              run everything in order, then land
+  d | demo              run the demo actions, then land
   l <north> <east> <height>    go to a local position (metres, height up)
   g <lat> <lon> <height>       go to a global position (height above home)
   land | q          land and exit          h | help   show this menu
@@ -164,7 +156,7 @@ class MissionNode(Node):
 
         if self.mode == 'demo':
             self._queue_demo()
-            self.get_logger().info('Demo mode: will fly every pattern, then land.')
+            self.get_logger().info('Demo mode: will fly the demo actions, then land.')
         else:
             self.get_logger().info('Interactive mode: will take off, then wait for a command.')
 
@@ -598,7 +590,8 @@ class MissionNode(Node):
 
 
 def _match_topic(base, names):
-    """Return `base` or its highest-versioned form (`base_vN`) if present in `names`."""
+    """Return `base` or its highest-versioned form (`base_vN`) if present in
+    `names`, else None."""
     if base in names:
         best, best_v = base, 0
     else:
