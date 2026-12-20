@@ -341,7 +341,7 @@ class MissionNode(Node):
         self._publish_offboard_heartbeat()
 
         # Safety: if someone switches mode in QGC or PX4 triggers a failsafe,
-        # stop commanding instead of fighting it.
+        # stop commanding after about 1 s.
         if not self._is_offboard():
             self.not_offboard_ticks += 1
             if self.not_offboard_ticks > 10:
@@ -422,8 +422,7 @@ class MissionNode(Node):
         with self.actions_lock:
             self.actions.extend([
                 ('pattern', 'square', None),
-                # local goto somewhere new, so the runtime square is visibly
-                # generated from wherever the drone happens to be
+                # move away from home so the runtime square starts elsewhere
                 ('local', -4.0, -3.0, -self.takeoff_height),
                 ('pattern', 'runtime', None),
                 ('pattern', 'star', None),
@@ -440,7 +439,7 @@ class MissionNode(Node):
             self.actions.append(action)
 
     def _start_action(self, action):
-        """Turn a high-level action into waypoints, using the position *now*."""
+        """Turn a high-level action into waypoints from the current position."""
         kind = action[0]
         n, e, _ = self._position()
         hold_d = self.target[2]  # keep the current commanded height
