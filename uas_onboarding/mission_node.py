@@ -93,8 +93,12 @@ class MissionNode(Node):
         self.square_side = float(self.get_parameter('square_side').value)
         self.shape_radius = float(self.get_parameter('shape_radius').value)
         self.max_global_distance = float(self.get_parameter('max_global_distance').value)
-        self.global_waypoints = self._parse_global_list(
-            self.get_parameter('global_waypoints').value)
+        flat_waypoints = list(self.get_parameter('global_waypoints').value)
+        if len(flat_waypoints) % 3 != 0:
+            raise ValueError('global_waypoints must be a flat list of lat, lon, height triples')
+        self.global_waypoints = [
+            tuple(flat_waypoints[i:i + 3]) for i in range(0, len(flat_waypoints), 3)
+        ]
 
         if self.mode not in ('interactive', 'demo'):
             raise ValueError(f"mode must be 'interactive' or 'demo', got {self.mode!r}")
@@ -507,13 +511,6 @@ class MissionNode(Node):
             f'Global ({lat:.7f}, {lon:.7f}, {height_above_home:.1f} m) '
             f'= local N {tn:.2f} E {te:.2f}')
         return tn, te, -height_above_home
-
-    @staticmethod
-    def _parse_global_list(flat):
-        flat = list(flat)
-        if len(flat) % 3 != 0:
-            raise ValueError('global_waypoints must be a flat list of lat, lon, height triples')
-        return [tuple(flat[i:i + 3]) for i in range(0, len(flat), 3)]
 
     # ================================================================
     # Text commands (terminal menu and /uas_onboarding/command topic)
