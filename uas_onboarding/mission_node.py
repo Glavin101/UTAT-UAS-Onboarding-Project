@@ -241,7 +241,7 @@ class MissionNode(Node):
     # Helpers: publishing
     # ================================================================
     def _now_us(self):
-        return int(self.get_clock().now().nanoseconds / 1000)
+        return self.get_clock().now().nanoseconds // 1000
 
     def _publish_offboard_heartbeat(self):
         msg = OffboardControlMode()
